@@ -1,6 +1,6 @@
 # Design notes: ESP32-S3 Relay Controller, Rev A
 
-These notes explain the main choices and known limits behind the [schematic](esp32_s3_relay_controller_RevA.pdf). The PCB layout is not published, so layout details are left out.
+These notes explain the main choices and known limits behind the [schematic](../schematic/esp32_s3_relay_controller_RevA.pdf). The PCB layout source is not published, so layout details are left out.
 
 **All figures are calculated, simulated or taken from datasheets. Nothing has been measured on hardware.** Thermal figures assume 50 degC inside the enclosure unless stated otherwise.
 
@@ -24,9 +24,9 @@ TPS54331, input 10.8 to 13.2 V, 570 kHz.
 ## Input protection
 
 - Order: J1, fuse F1, series diode D2, TVS D1. D2 blocks a reversed adapter without blowing F1.
-- D1 stands off 12.8 V and clamps at 21.2 V maximum at 28.3 A (10/1000 us). U1 is rated for 28 V operation. Use a 12 V +/-5 % adapter; a steady voltage above about 14.3 V overheats D1.
+- D1 (SMBJ13A) stands off 13 V and clamps at 21.5 V maximum at 27.9 A (10/1000 us). U1 is rated for 28 V operation. Use a 12 V +/-5 % adapter; a steady voltage above about 14.3 V overheats D1.
 - **F1 has only a 250 VAC rating.** Its ability to interrupt DC is not verified. A 3 A adapter may not blow a 2 A time-lag fuse on a downstream short, so use an adapter with its own short-circuit protection.
-- The J1 supplier lists 1 A. The calculated input current at rated load is 0.99 A. Check the contact temperature.
+- J1 (XKB DC-005-5A-2.0) is listed at 5 A. The calculated input current at rated load is 0.99 A. If another jack is fitted, check its rating: similar ones are listed at only 1 A.
 
 ## 5 V budget
 
@@ -40,7 +40,7 @@ TPS54331, input 10.8 to 13.2 V, 570 kHz.
 | U2 AMS1117-3.3 | ESP32-S3, supply pins of J4 and J5 (50 mA together) | 0.35 A average, and only with enough copper on its tab |
 | U8 RT9013-33 | microSD, RS485 | About 0.15 A average. Estimated 114 degC junction at that load, against 125 degC maximum |
 
-C11 is a 22 uF tantalum capacitor because the AMS1117 datasheet uses one for stability. Do not replace it with a ceramic capacitor without checking.
+C11 is a tantalum capacitor because the AMS1117 datasheet uses 22 uF solid tantalum for stability. The fitted part is 100 uF 6.3 V with an ESR of 1.7 ohm. Do not replace it with a ceramic capacitor without checking.
 
 ## 5 V from USB-C
 

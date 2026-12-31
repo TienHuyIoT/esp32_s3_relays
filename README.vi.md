@@ -2,14 +2,20 @@
 
 [English](README.md) | **Tiếng Việt**
 
-Board điều khiển 3 kênh relay 220 VAC dùng ESP32-S3, có RS485, USB host, microSD, header cho module Ethernet W5500, ngõ vào bàn phím và cổng I2C. Board chạy bằng adapter 12 V, kích thước 92 x 86 mm.
+Board điều khiển 3 kênh relay 220 VAC dùng ESP32-S3, có RS485, USB host, microSD, header cho module Ethernet W5500, ngõ vào bàn phím và cổng I2C. Board chạy bằng adapter 12 V, kích thước 93 x 87 mm.
 
-**[Schematic, PDF, 11 trang](docs/esp32_s3_relay_controller_RevA.pdf)** | [Sơ đồ hệ thống](#sơ-đồ-hệ-thống) | [Pinout](#pinout) | [Vỏ hộp](#vỏ-hộp) | [Hình PCB](#pcb) | [Các sheet schematic](#schematic) | [Bảng GPIO](#bảng-gpio) | [Đầu nối](#đầu-nối) | [Ghi chú thiết kế (tiếng Anh)](docs/DESIGN_REVIEW.md) | [Ủng hộ](#support)
+**[Schematic, PDF, 11 trang](hardware/schematic/esp32_s3_relay_controller_RevA.pdf)** | [Sơ đồ hệ thống](#sơ-đồ-hệ-thống) | [Pinout](#pinout) | [Vỏ hộp](#vỏ-hộp) | [PCB layout](#pcb) | [Các sheet schematic](#schematic) | [Bảng GPIO](#bảng-gpio) | [Đầu nối](#đầu-nối) | [Firmware](#firmware) | [Ghi chú thiết kế (tiếng Anh)](hardware/documentation/DESIGN_REVIEW.md) | [Bộ prompt cho dự án PCB](docs/BO_PROMPT_DU_AN_PCB.md) | [Giấy phép](#giấy-phép-và-phạm-vi-công-khai) | [Ủng hộ](#support)
 
-![Ảnh render 3D của board relay ESP32-S3](docs/pcb_render_high.png)
+<p align="center">
+  <a href="hardware/360_video/ESP32_S3_Relay_360.mp4"><img src="hardware/360_video/ESP32_S3_Relay_360_preview.webp" alt="Board relay ESP32-S3 xoay 360 độ" width="800"/></a>
+</p>
+
+<p align="center">
+  <a href="hardware/360_video/ESP32_S3_Relay_360.mp4">Mở video Full HD (MP4, 10 giây)</a>
+</p>
 
 > [!IMPORTANT]
-> **Chỉ schematic được công khai.** PCB layout không được công bố vì lý do thương mại. Repo này không có file board KiCad, file Gerber, file khoan hay mô hình 3D. Các hình PCB và vỏ hộp chỉ để minh họa.
+> **Công khai:** schematic và hình layout lớp TOP, BOT. **Không công bố, vì lý do thương mại:** file nguồn PCB layout (file board KiCad), Gerber và các file sản xuất khác. Xem [Giấy phép và phạm vi công khai](#giấy-phép-và-phạm-vi-công-khai).
 
 > [!WARNING]
 > **Chú ý an toàn điện:** board này đóng cắt điện 220 VAC. Vui lòng đọc phần [An toàn điện lưới](#an-toàn-điện-lưới) trước khi đấu dây hoặc thử nghiệm. Rev A là thiết kế sơ bộ, chưa được làm và thử trên phần cứng.
@@ -43,7 +49,7 @@ Tất cả đầu nối với thứ tự chân và GPIO của ESP32-S3. Bấm v�
 | Ethernet | Header 2x5 cho module W5500 gắn ngoài (SPI) |
 | I2C | Header 4 chân, 3.3 V hoặc 5 V, có chuyển mức |
 | Giao tiếp người dùng | 4 phím, header bàn phím, LED trạng thái, LED cho từng relay, còi |
-| PCB | 4 lớp, dày 1.6 mm, 92 x 86 mm, thiết kế cho hộp SZOMK AK-P-01 |
+| PCB | 4 lớp, dày 1.6 mm, 93 x 87 mm, thiết kế cho hộp SZOMK AK-P-01 |
 
 ## Vỏ hộp
 
@@ -62,19 +68,23 @@ Board được thiết kế cho hộp SZOMK AK-P-01, 115 x 90 x 40 mm. Các đ�
 
 ## PCB
 
-Các hình render cho thấy layout đã hoàn thành. Bản thân file layout [không được công bố](#giấy-phép-và-phạm-vi-công-khai).
+Hình hai lớp đồng ngoài cùng của board 4 lớp. Bấm vào hình để phóng to. Các lớp trong và file nguồn layout [không được công bố](#giấy-phép-và-phạm-vi-công-khai).
+
+| Lớp TOP | Lớp BOT, nhìn từ mặt dưới |
+|---|---|
+| [![PCB layout lớp TOP](hardware/pcb-layout/pcb_layout_top.png)](hardware/pcb-layout/pcb_layout_top.png) | [![PCB layout lớp BOT](hardware/pcb-layout/pcb_layout_bot.png)](hardware/pcb-layout/pcb_layout_bot.png) |
 
 Vùng 220 VAC cách phần điện áp thấp 8 mm trên cả bốn lớp. K3 là ngoại lệ: xem [An toàn điện lưới](#an-toàn-điện-lưới).
 
 | Nhìn từ trên | Phía điện áp thấp | Phía 220 VAC |
 |---|---|---|
-| ![Mặt trên PCB](docs/pcb_top.png) | ![Góc nhìn 3D từ phía điện áp thấp](docs/pcb_3d.png) | ![Góc nhìn 3D từ phía đầu nối 220 VAC](docs/pcb_3d_mains.png) |
+| ![Mặt trên PCB](docs/pcb_top.png) | ![Góc nhìn 3D từ phía điện áp thấp](docs/pcb_render_high.png) | ![Góc nhìn 3D từ phía đầu nối 220 VAC](docs/pcb_3d_mains.png) |
 
 RV1 và RV2, hai linh kiện tròn nhỏ màu xanh sau TB1 và TB2, có trong hình nhưng là tùy chọn và mặc định không gắn.
 
 ## Schematic
 
-[File PDF](docs/esp32_s3_relay_controller_RevA.pdf) là schematic đầy đủ, có ghi chú trên từng sheet. Các lựa chọn chính và giới hạn đã biết được giải thích trong [ghi chú thiết kế](docs/DESIGN_REVIEW.md) (tiếng Anh).
+[File PDF](hardware/schematic/esp32_s3_relay_controller_RevA.pdf) là schematic đầy đủ, có ghi chú trên từng sheet. Các lựa chọn chính và giới hạn đã biết được giải thích trong [ghi chú thiết kế](hardware/documentation/DESIGN_REVIEW.md) (tiếng Anh).
 
 ![Sheet tổng quan hệ thống](docs/sheet_system.png)
 
@@ -152,7 +162,7 @@ Ngắt điện lưới trước khi nạp: cổng USB-C nằm cạnh các đầu
 
 1. Đặt SW8: 1+2 ON, 3+4 OFF.
 2. Nối USB-C với máy tính. Không cần adapter 12 V khi nạp.
-3. Nếu board không tự vào chế độ nạp, giữ **KEY4 / BOOT**, nhấn **RESET**, rồi thả KEY4.
+3. Nếu board không tự vào chế độ nạp, giữ **KEY4 / BOOT**, nhấn rồi thả **RESET**, sau đó thả KEY4.
 
 Ở chế độ USB-A host, nạp qua UART0 trên J4.
 
@@ -165,6 +175,10 @@ Q6 và Q7 nối USB-C vào đường 5 V khi không có adapter 12 V, và ngắt
 | Mạch | Mô phỏng (ngspice, mô hình MOSFET chung) |
 |---|---|
 | ![Mạch chuyển nguồn USB-C với Q6 và Q7](docs/sheet_q6_q7_usb_power.png) | ![Điện áp và dòng USB mô phỏng](docs/usb_power_simulation.png) |
+
+## Firmware
+
+Firmware test board đang được chuẩn bị và sẽ có tại [firmware/test-firmware](firmware/test-firmware/README.md). Hiện chưa có bản phát hành.
 
 ## An toàn điện lưới
 
@@ -186,7 +200,7 @@ Thiết kế không công bố đạt tiêu chuẩn nào về chống sét lan t
 | Hạng mục | Kết quả |
 |---|---|
 | Kiểm tra ERC (KiCad 10.0.7) | 0 lỗi, 0 cảnh báo |
-| Kiểm tra DRC, có so với schematic | 0 lỗi, 0 cảnh báo, 0 đường chưa nối |
+| Kiểm tra DRC | 0 lỗi, 0 cảnh báo, 0 đường chưa nối |
 | Thử trên phần cứng | Chưa làm |
 | Phát hành để sản xuất | Chưa |
 
@@ -216,12 +230,15 @@ Sự ủng hộ của bạn giúp tôi duy trì các dự án hiện có, phát 
 
 ## Giấy phép và phạm vi công khai
 
-| Hạng mục | Có trong repo | Điều khoản |
+| Hạng mục | Có trong repo | Giấy phép |
 |---|---|---|
-| Schematic: PDF và hình các sheet | Có | [MIT License](LICENSE) |
-| README, sơ đồ hệ thống và ghi chú thiết kế | Có | [MIT License](LICENSE) |
-| Ảnh render PCB, vỏ hộp và hình pinout (`docs/pcb_*.png`, `docs/box_*.png`, `docs/open_*.png`) | Chỉ có hình | Giữ mọi quyền, không thuộc MIT License |
-| Mã QR MoMo (`docs/momo_qr.png`) | Chỉ có hình | Giữ mọi quyền, không thuộc MIT License |
-| PCB layout: file board KiCad, Gerber, file khoan và 3D | Không | Không công bố vì lý do thương mại |
+| Firmware (`firmware/`) | Sẽ bổ sung | [MIT](firmware/LICENSE) |
+| Schematic, hình các sheet, ghi chú thiết kế và tài liệu | Có | [CERN-OHL-P-2.0](hardware/LICENSE) |
+| Hình PCB layout, lớp TOP và BOT | Có, chỉ để xem | Giữ mọi quyền |
+| Video 360 độ, ảnh render PCB và vỏ hộp, hình pinout, mã QR MoMo | Có | Giữ mọi quyền |
+| File nguồn PCB layout | Không công bố | - |
+| Gerber / file sản xuất | Không công bố | - |
+
+File [LICENSE](LICENSE) (tiếng Anh) ghi rõ phạm vi của từng giấy phép.
 
 Copyright (c) 2026 TienHuyIoT.

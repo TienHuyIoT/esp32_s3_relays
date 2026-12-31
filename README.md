@@ -2,14 +2,20 @@
 
 **English** | [Tiếng Việt](README.vi.md)
 
-A 3-channel 220 VAC relay board built around the ESP32-S3, with RS485, USB host, microSD, a header for a W5500 Ethernet module, a keypad input and an I2C port. It runs from a 12 V adapter and measures 92 x 86 mm.
+A 3-channel 220 VAC relay board built around the ESP32-S3, with RS485, USB host, microSD, a header for a W5500 Ethernet module, a keypad input and an I2C port. It runs from a 12 V adapter and measures 93 x 87 mm.
 
-**[Schematic, PDF, 11 pages](docs/esp32_s3_relay_controller_RevA.pdf)** | [System diagram](#system-diagram) | [Pinout](#pinout) | [Enclosure](#enclosure) | [PCB images](#pcb) | [Schematic sheets](#schematic) | [GPIO map](#gpio-map) | [Connectors](#connectors) | [Design notes](docs/DESIGN_REVIEW.md) | [Support](#support)
+**[Schematic, PDF, 11 pages](hardware/schematic/esp32_s3_relay_controller_RevA.pdf)** | [System diagram](#system-diagram) | [Pinout](#pinout) | [Enclosure](#enclosure) | [PCB layout](#pcb) | [Schematic sheets](#schematic) | [GPIO map](#gpio-map) | [Connectors](#connectors) | [Firmware](#firmware) | [Design notes](hardware/documentation/DESIGN_REVIEW.md) | [PCB project prompt set (Vietnamese)](docs/BO_PROMPT_DU_AN_PCB.md) | [License](#license-and-availability) | [Support](#support)
 
-![3D render of the ESP32-S3 relay controller board](docs/pcb_render_high.png)
+<p align="center">
+  <a href="hardware/360_video/ESP32_S3_Relay_360.mp4"><img src="hardware/360_video/ESP32_S3_Relay_360_preview.webp" alt="360 degree view of the ESP32-S3 relay controller board" width="800"/></a>
+</p>
+
+<p align="center">
+  <a href="hardware/360_video/ESP32_S3_Relay_360.mp4">Open the full HD video (MP4, 10 s)</a>
+</p>
 
 > [!IMPORTANT]
-> **Only the schematic is public.** The PCB layout is not published, for commercial reasons. This repository does not include the KiCad board file, Gerber files, drill files or 3D models. The PCB and enclosure images are for illustration only.
+> **Public:** the schematic and images of the top and bottom PCB layers. **Not published, for commercial reasons:** the PCB layout source (KiCad board file) and the Gerber and other production files. See [License and availability](#license-and-availability).
 
 > [!WARNING]
 > **Electrical safety:** this board switches 220 VAC. Please read the [Mains safety](#mains-safety) notes before wiring or testing it. Rev A is a preliminary design and has not been built or tested yet.
@@ -43,7 +49,7 @@ Every connector with its pins and ESP32-S3 GPIO. Click the image to enlarge it. 
 | Ethernet | 2x5 header for an external W5500 module (SPI) |
 | I2C | 4-pin header, 3.3 V or 5 V, level shifted |
 | User interface | 4 keys, keypad header, status LED, one LED per relay, buzzer |
-| PCB | 4 layers, 1.6 mm, 92 x 86 mm, laid out for the SZOMK AK-P-01 enclosure |
+| PCB | 4 layers, 1.6 mm, 93 x 87 mm, laid out for the SZOMK AK-P-01 enclosure |
 
 ## Enclosure
 
@@ -62,19 +68,23 @@ The fit was checked against a 3D model made from the manufacturer's drawing, not
 
 ## PCB
 
-These renders show the finished layout. The layout files themselves are [not published](#license-and-availability).
+Images of the two outer copper layers of the 4-layer board. Click an image to enlarge it. The inner layers and the layout source are [not published](#license-and-availability).
+
+| Top layer | Bottom layer, seen from below |
+|---|---|
+| [![PCB layout, top layer](hardware/pcb-layout/pcb_layout_top.png)](hardware/pcb-layout/pcb_layout_top.png) | [![PCB layout, bottom layer](hardware/pcb-layout/pcb_layout_bot.png)](hardware/pcb-layout/pcb_layout_bot.png) |
 
 The 220 VAC zone is separated from the low-voltage side by 8 mm on all four layers. K3 is the exception: see [Mains safety](#mains-safety).
 
 | Top view | Low-voltage side | 220 VAC side |
 |---|---|---|
-| ![PCB top side](docs/pcb_top.png) | ![3D view from the low-voltage side](docs/pcb_3d.png) | ![3D view from the 220 VAC terminals](docs/pcb_3d_mains.png) |
+| ![PCB top side](docs/pcb_top.png) | ![3D view from the low-voltage side](docs/pcb_render_high.png) | ![3D view from the 220 VAC terminals](docs/pcb_3d_mains.png) |
 
 RV1 and RV2, the two small blue discs behind TB1 and TB2, appear in the renders but are optional and not fitted by default.
 
 ## Schematic
 
-The [PDF](docs/esp32_s3_relay_controller_RevA.pdf) is the complete schematic, with design notes on each sheet. The main choices and known limits are explained in the [design notes](docs/DESIGN_REVIEW.md). Click a sheet below to enlarge it.
+The [PDF](hardware/schematic/esp32_s3_relay_controller_RevA.pdf) is the complete schematic, with design notes on each sheet. The main choices and known limits are explained in the [design notes](hardware/documentation/DESIGN_REVIEW.md). Click a sheet below to enlarge it.
 
 ![System overview sheet](docs/sheet_system.png)
 
@@ -181,7 +191,7 @@ Disconnect mains first: the USB-C port is next to the 220 VAC terminals.
 
 1. Set SW8 to 1+2 ON, 3+4 OFF.
 2. Connect USB-C to the computer. The 12 V adapter is not needed for flashing.
-3. If the board does not enter download mode by itself, hold **KEY4 / BOOT**, press **RESET**, then release KEY4.
+3. If the board does not enter download mode by itself, hold **KEY4 / BOOT**, press and release **RESET**, then release KEY4.
 
 In USB-A host mode, program through UART0 on J4 instead.
 
@@ -194,6 +204,10 @@ Q6 and Q7 connect USB-C to the 5 V rail when no 12 V adapter is present, and dis
 | Circuit | Simulation (ngspice, generic MOSFET model) |
 |---|---|
 | ![USB-C power switch with Q6 and Q7](docs/sheet_q6_q7_usb_power.png) | ![Simulated voltages and USB current](docs/usb_power_simulation.png) |
+
+## Firmware
+
+Test firmware for the board is planned and will be published in [firmware/test-firmware](firmware/test-firmware/README.md). It is not available yet.
 
 ## Mains safety
 
@@ -215,7 +229,7 @@ No surge, EMC or electrical safety compliance is claimed.
 | Check | Result |
 |---|---|
 | Electrical rules check (KiCad 10.0.7) | 0 errors, 0 warnings |
-| Design rules check with schematic comparison | 0 errors, 0 warnings, 0 unconnected |
+| Design rules check | 0 errors, 0 warnings, 0 unconnected |
 | Hardware test | Not done |
 | Released for fabrication | No |
 
@@ -245,12 +259,15 @@ Your support helps me maintain existing projects, develop new features, and cont
 
 ## License and availability
 
-| Item | Available here | Terms |
+| Item | Available here | License |
 |---|---|---|
-| Schematic: PDF and sheet images | Yes | [MIT License](LICENSE) |
-| README, system diagram and design notes | Yes | [MIT License](LICENSE) |
-| PCB and enclosure renders, pinout image (`docs/pcb_*.png`, `docs/box_*.png`, `docs/open_*.png`) | Images only | All rights reserved, not covered by the MIT License |
-| MoMo QR code (`docs/momo_qr.png`) | Image only | All rights reserved, not covered by the MIT License |
-| PCB layout: KiCad board, Gerber, drill and 3D files | No | Not published, for commercial reasons |
+| Firmware (`firmware/`) | Planned | [MIT](firmware/LICENSE) |
+| Schematic, sheet images, design notes and documentation | Yes | [CERN-OHL-P-2.0](hardware/LICENSE) |
+| PCB layout images, top and bottom | Yes, for viewing only | All rights reserved |
+| 360 degree video, PCB and enclosure renders, pinout image, MoMo QR code | Yes | All rights reserved |
+| PCB layout source | Not published | - |
+| Gerber / production files | Not published | - |
+
+The [LICENSE](LICENSE) file lists exactly what each license covers.
 
 Copyright (c) 2026 TienHuyIoT.
