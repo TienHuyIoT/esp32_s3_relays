@@ -7,15 +7,19 @@ Board điều khiển 3 kênh relay 220 VAC dùng ESP32-S3, có RS485, USB host,
 **[Schematic, PDF, 11 trang](hardware/schematic/esp32_s3_relay_controller_RevA.pdf)** | [Sơ đồ hệ thống](#sơ-đồ-hệ-thống) | [Pinout](#pinout) | [Vỏ hộp](#vỏ-hộp) | [PCB layout](#pcb) | [Các sheet schematic](#schematic) | [Bảng GPIO](#bảng-gpio) | [Đầu nối](#đầu-nối) | [Firmware](#firmware) | [Ghi chú thiết kế (tiếng Anh)](hardware/documentation/DESIGN_REVIEW.md) | [Bộ prompt cho dự án PCB](docs/BO_PROMPT_DU_AN_PCB.md) | [Giấy phép](#giấy-phép-và-phạm-vi-công-khai) | [Ủng hộ](#support)
 
 <p align="center">
-  <a href="hardware/360_video/ESP32_S3_Relay_360.mp4"><img src="hardware/360_video/ESP32_S3_Relay_360_preview.webp" alt="Board relay ESP32-S3 xoay 360 độ" width="800"/></a>
+  <a href="https://youtu.be/NFObThD74Vk"><img src="hardware/360_video/ESP32_S3_Relay_360_preview.webp" alt="Board relay ESP32-S3 xoay 360 độ" width="800"/></a>
 </p>
 
 <p align="center">
-  <a href="hardware/360_video/ESP32_S3_Relay_360.mp4">Mở video Full HD (MP4, 10 giây)</a>
+  <a href="https://youtu.be/NFObThD74Vk"><img src="https://img.shields.io/badge/YouTube-Xem%20video-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Xem video giới thiệu trên YouTube"/></a>
+</p>
+
+<p align="center">
+  Video giới thiệu trên YouTube | <a href="hardware/360_video/ESP32_S3_Relay_360.mp4">Chỉ xem board xoay 360 độ (MP4, 10 giây)</a>
 </p>
 
 > [!IMPORTANT]
-> **Công khai:** schematic và hình layout lớp TOP, BOT. **Không công bố, vì lý do thương mại:** file nguồn PCB layout (file board KiCad), Gerber và các file sản xuất khác. Xem [Giấy phép và phạm vi công khai](#giấy-phép-và-phạm-vi-công-khai).
+> **Công khai:** schematic và hình PCB layout. **Không công bố, vì lý do thương mại:** file nguồn PCB layout (file board KiCad), Gerber và các file sản xuất khác. Xem [Giấy phép và phạm vi công khai](#giấy-phép-và-phạm-vi-công-khai).
 
 > [!WARNING]
 > **Chú ý an toàn điện:** board này đóng cắt điện 220 VAC. Vui lòng đọc phần [An toàn điện lưới](#an-toàn-điện-lưới) trước khi đấu dây hoặc thử nghiệm. Rev A là thiết kế sơ bộ, chưa được làm và thử trên phần cứng.
@@ -68,7 +72,9 @@ Board được thiết kế cho hộp SZOMK AK-P-01, 115 x 90 x 40 mm. Các đ�
 
 ## PCB
 
-Hình hai lớp đồng ngoài cùng của board 4 lớp. Bấm vào hình để phóng to. Các lớp trong và file nguồn layout [không được công bố](#giấy-phép-và-phạm-vi-công-khai).
+[![Hình tách lớp stackup 4 lớp của PCB và các via](docs/ESP32_S3_Relay_V2_cover.png)](docs/ESP32_S3_Relay_V2_cover.png)
+
+Hình tách lớp của stackup 4 lớp và các via nối giữa các lớp. Dưới đây là hai lớp đồng ngoài cùng. Bấm vào hình để phóng to. File nguồn layout [không được công bố](#giấy-phép-và-phạm-vi-công-khai).
 
 | Lớp TOP | Lớp BOT, nhìn từ mặt dưới |
 |---|---|
@@ -234,7 +240,7 @@ Sự ủng hộ của bạn giúp tôi duy trì các dự án hiện có, phát 
 |---|---|---|
 | Firmware (`firmware/`) | Sẽ bổ sung | [MIT](firmware/LICENSE) |
 | Schematic, hình các sheet, ghi chú thiết kế và tài liệu | Có | [CERN-OHL-P-2.0](hardware/LICENSE) |
-| Hình PCB layout, lớp TOP và BOT | Có, chỉ để xem | Giữ mọi quyền |
+| Hình PCB layout: lớp TOP, BOT và hình tách lớp | Có, chỉ để xem | Giữ mọi quyền |
 | Video 360 độ, ảnh render PCB và vỏ hộp, hình pinout, mã QR MoMo | Có | Giữ mọi quyền |
 | File nguồn PCB layout | Không công bố | - |
 | Gerber / file sản xuất | Không công bố | - |

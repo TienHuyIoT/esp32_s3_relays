@@ -21,7 +21,8 @@ This repository uses two licenses.
    PARTICULAR PURPOSE. Please see the CERN-OHL-P v2 for applicable conditions.
 
 Not covered by either license, all rights reserved:
-   - The PCB layout images, top and bottom (hardware/pcb-layout/)
+   - The PCB layout images: top, bottom (hardware/pcb-layout/) and the
+     stackup view (docs/ESP32_S3_Relay_V2_cover*.png)
    - The 360 degree video and its preview (hardware/360_video/)
    - PCB and enclosure renders and the pinout image (docs/pcb_*.png,
      docs/box_*.png, docs/open_*.png)

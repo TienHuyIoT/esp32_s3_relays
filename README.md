@@ -7,15 +7,19 @@ A 3-channel 220 VAC relay board built around the ESP32-S3, with RS485, USB host,
 **[Schematic, PDF, 11 pages](hardware/schematic/esp32_s3_relay_controller_RevA.pdf)** | [System diagram](#system-diagram) | [Pinout](#pinout) | [Enclosure](#enclosure) | [PCB layout](#pcb) | [Schematic sheets](#schematic) | [GPIO map](#gpio-map) | [Connectors](#connectors) | [Firmware](#firmware) | [Design notes](hardware/documentation/DESIGN_REVIEW.md) | [PCB project prompt set (Vietnamese)](docs/BO_PROMPT_DU_AN_PCB.md) | [License](#license-and-availability) | [Support](#support)
 
 <p align="center">
-  <a href="hardware/360_video/ESP32_S3_Relay_360.mp4"><img src="hardware/360_video/ESP32_S3_Relay_360_preview.webp" alt="360 degree view of the ESP32-S3 relay controller board" width="800"/></a>
+  <a href="https://youtu.be/NFObThD74Vk"><img src="hardware/360_video/ESP32_S3_Relay_360_preview.webp" alt="360 degree view of the ESP32-S3 relay controller board" width="800"/></a>
 </p>
 
 <p align="center">
-  <a href="hardware/360_video/ESP32_S3_Relay_360.mp4">Open the full HD video (MP4, 10 s)</a>
+  <a href="https://youtu.be/NFObThD74Vk"><img src="https://img.shields.io/badge/YouTube-Watch%20the%20video-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the introduction video on YouTube"/></a>
+</p>
+
+<p align="center">
+  Introduction video on YouTube, in Vietnamese | <a href="hardware/360_video/ESP32_S3_Relay_360.mp4">360 degree view only (MP4, 10 s)</a>
 </p>
 
 > [!IMPORTANT]
-> **Public:** the schematic and images of the top and bottom PCB layers. **Not published, for commercial reasons:** the PCB layout source (KiCad board file) and the Gerber and other production files. See [License and availability](#license-and-availability).
+> **Public:** the schematic and images of the PCB layout. **Not published, for commercial reasons:** the PCB layout source (KiCad board file) and the Gerber and other production files. See [License and availability](#license-and-availability).
 
 > [!WARNING]
 > **Electrical safety:** this board switches 220 VAC. Please read the [Mains safety](#mains-safety) notes before wiring or testing it. Rev A is a preliminary design and has not been built or tested yet.
@@ -68,7 +72,9 @@ The fit was checked against a 3D model made from the manufacturer's drawing, not
 
 ## PCB
 
-Images of the two outer copper layers of the 4-layer board. Click an image to enlarge it. The inner layers and the layout source are [not published](#license-and-availability).
+[![Exploded view of the 4-layer PCB stackup with vias](docs/ESP32_S3_Relay_V2_cover_en.png)](docs/ESP32_S3_Relay_V2_cover_en.png)
+
+Exploded view of the 4-layer stackup, with the vias between the layers. Below are the two outer copper layers. Click an image to enlarge it. The layout source is [not published](#license-and-availability).
 
 | Top layer | Bottom layer, seen from below |
 |---|---|
@@ -263,7 +269,7 @@ Your support helps me maintain existing projects, develop new features, and cont
 |---|---|---|
 | Firmware (`firmware/`) | Planned | [MIT](firmware/LICENSE) |
 | Schematic, sheet images, design notes and documentation | Yes | [CERN-OHL-P-2.0](hardware/LICENSE) |
-| PCB layout images, top and bottom | Yes, for viewing only | All rights reserved |
+| PCB layout images: top, bottom and stackup view | Yes, for viewing only | All rights reserved |
 | 360 degree video, PCB and enclosure renders, pinout image, MoMo QR code | Yes | All rights reserved |
 | PCB layout source | Not published | - |
 | Gerber / production files | Not published | - |
